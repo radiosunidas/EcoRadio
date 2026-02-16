@@ -1,0 +1,45 @@
+﻿<html>
+
+<head>
+<meta charset=utf-8 />
+<title>CLOSE RadioTV</title>
+<head>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/%40clappr/player%400.10/dist/clappr.min.js"></script>
+    <script type="text/javascript" src="https://cdnvideo/info-button.min.js"></script>
+</head>
+
+<body leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<div class="take-id" id="Player"></div>
+<script> player = new Clappr.Player({
+    "parentId": "#Player",
+    "autoPlay": true,
+    "mute": false,
+    "height": "100%",
+    "width": "100%",
+	playback: {
+		playInline: false
+	},
+    plugins: [InfoButton],
+    infoButtonConfig: {
+        button: {
+            image: 'https://cdnvideo/closeradiotv_html5.png'
+        },
+        title: '',
+        options: [
+            {label: 'About Visual Radio', link: 'https://www.closeradiotv.com/'}
+        ]
+    },
+    "mediacontrol": {
+        "seekbar": "#ff0000",
+        "buttons": "#ff0000"
+    },
+	events: {
+	onError: function() { console.log('Error Loading.'); setTimeout(() => player.play(), 15000) },
+	onEnded: function() { console.log('Stream end occured!'); setTimeout(() => player.play(), 15000) }
+	},
+    "source": "https://streamyes.alsolnet.com/powerfmtv/live/playlist.m3u8",
+	disableErrorScreen: true
+})</script>
+</body>
+
+</html>
